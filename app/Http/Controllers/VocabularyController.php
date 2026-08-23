@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\LearningDayService;
+use App\Word;
 use Illuminate\Http\JsonResponse;
 
 class VocabularyController extends Controller
@@ -22,7 +23,7 @@ class VocabularyController extends Controller
                 /*
                  * Select 4 incorrect German answers.
                  */
-                $wrongAnswers = \App\Word::query()
+                $wrongAnswers = Word::query()
                     ->where('id', '!=', $word->id)
                     ->inRandomOrder()
                     ->limit(4)
@@ -35,7 +36,7 @@ class VocabularyController extends Controller
                     [
                         'german' => $word->german,
                         'correct' => true,
-                    ]
+                    ],
                 ])->merge(
                     $wrongAnswers->map(fn ($german) => [
                         'german' => $german,
